@@ -1,11 +1,19 @@
-event_title = input("Enter event title: ")
-year = input("Enter year: ")
-month = input("Enter month: ")
-day = input("Enter day: ")
+from datetime import datetime
 
+# Get event details
+event_title = input("Enter event title: ").strip()
+year = int(input("Enter year: "))
+month = int(input("Enter month: "))
+day = int(input("Enter day: "))
+
+# Create a datetime object
+event_date = datetime(year, month, day)
+
+# Display formatted output
 print("\nFormatted Output:")
-print("Event:", event_title)
-print("Date:", month + "/" + day + "/" + year)
-print("Year:", year)
-print("Month:", month)
-print("Day:", day)
+print(f"Event: {event_title.upper()}")
+print(f"Date: {event_date.strftime('%B')} {event_date.day}, {event_date.year}")
+print(f"Year: {event_date.year}")
+print(f"Month: {event_date.strftime('%B')}")
+print(f"Day: {event_date.day}")
+print(f"Weekday: {event_date.strftime('%A')}")
